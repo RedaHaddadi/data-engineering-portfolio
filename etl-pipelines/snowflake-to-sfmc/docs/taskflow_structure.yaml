@@ -1,0 +1,60 @@
+# IICS Taskflow definition — Snowflake RSV → SFMC Data Extensions
+#
+# Each mapping task extracts from a Snowflake RSV table and loads into
+# an SFMC Data Extension. Tasks are grouped by event type and run in
+# parallel per country. The post-load SP runs after each successful task.
+
+taskflow:
+  name: TF_Engagement_SFMC_Load
+  schedule: "daily 06:00 UTC"
+  
+  steps:
+    - group: Email_Open
+      parallel: true
+      tasks:
+        - name: MT_Email_Open_USA
+          source: rsv_engagement.email_open_usa
+          target_de: USA_Email_Open
+          post_sql: "call tech.post_rsv_load('email_open_usa', 'email_open_usa')"
+        - name: MT_Email_Open_DEU
+          source: rsv_engagement.email_open_deu
+          target_de: DEU_Email_Open
+          post_sql: "call tech.post_rsv_load('email_open_deu', 'email_open_deu')"
+        - name: MT_Email_Open_FRA
+          source: rsv_engagement.email_open_fra
+          target_de: FRA_Email_Open
+          post_sql: "call tech.post_rsv_load('email_open_fra', 'email_open_fra')"
+
+    - group: Email_Sent
+      parallel: true
+      depends_on: Email_Open
+      tasks:
+        - name: MT_Email_Sent_USA
+          source: rsv_engagement.email_sent_usa
+          target_de: USA_Email_Sent
+          post_sql: "call tech.post_rsv_load('email_sent_usa', 'email_sent_usa')"
+        - name: MT_Email_Sent_DEU
+          source: rsv_engagement.email_sent_deu
+          target_de: DEU_Email_Sent
+          post_sql: "call tech.post_rsv_load('email_sent_deu', 'email_sent_deu')"
+        - name: MT_Email_Sent_FRA
+          source: rsv_engagement.email_sent_fra
+          target_de: FRA_Email_Sent
+          post_sql: "call tech.post_rsv_load('email_sent_fra', 'email_sent_fra')"
+
+    - group: Email_Link_Click
+      parallel: true
+      depends_on: Email_Sent
+      tasks:
+        - name: MT_Email_Link_Click_USA
+          source: rsv_engagement.email_link_click_usa
+          target_de: USA_Email_Link_Click
+          post_sql: "call tech.post_rsv_load('email_link_click_usa', 'email_link_click_usa')"
+        - name: MT_Email_Link_Click_DEU
+          source: rsv_engagement.email_link_click_deu
+          target_de: DEU_Email_Link_Click
+          post_sql: "call tech.post_rsv_load('email_link_click_deu', 'email_link_click_deu')"
+        - name: MT_Email_Link_Click_FRA
+          source: rsv_engagement.email_link_click_fra
+          target_de: FRA_Email_Link_Click
+          post_sql: "call tech.post_rsv_load('email_link_click_fra', 'email_link_click_fra')"
