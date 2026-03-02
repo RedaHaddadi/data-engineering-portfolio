@@ -1,0 +1,22 @@
+{
+  "body": "record_id|campaign_code|country|first_name|last_name\n001|CAMP_2024_Q1|US|Alice|Martin\n002|CAMP_2024_Q1|US|Bob|Chen\n003|CAMP_2024_Q2|US|Clara|Rodriguez",
+  "queryStringParameters": {
+    "filename": "us_platform_upload_25022026_batch1.csv",
+    "country": "US"
+  },
+  "headers": {
+    "Authorization": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJhbGljZUBtZWRjb3JwLmNvbSIsImN1c3RvbTpyb2xlIjoidXNlciIsImN1c3RvbTpjb3VudHJ5IjoiVVMiLCJpYXQiOjE3MDkwMDAwMDB9.fake_signature",
+    "Content-Type": "text/plain",
+    "x-api-key": "fake-api-key-for-testing"
+  },
+  "requestContext": {
+    "authorizer": {
+      "claims": {
+        "sub": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "email": "alice@medcorp.com",
+        "custom:role": "user",
+        "custom:country": "US,FR"
+      }
+    }
+  }
+}
